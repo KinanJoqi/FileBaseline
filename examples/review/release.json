@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "entries": {
+    "app.ini": "1111111111111111111111111111111111111111111111111111111111111111",
+    "local.ini": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "service.cfg": "2222222222222222222222222222222222222222222222222222222222222222",
+    "keep.txt": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "new.ini": "3333333333333333333333333333333333333333333333333333333333333333"
+  }
+}

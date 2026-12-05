@@ -2,6 +2,19 @@
 
 Welche Konfigurationsdateien haben sich seit einer kontrollierten Änderung bewegt oder verändert? FileBaseline erstellt ein lokales JSON-Inventar, hasht reguläre Dateien blockweise mit SHA-256 und vergleicht zwei Zustände nach relativen Pfaden.
 
+## Versionsarchiv und Drei-Wege-Vergleich
+
+Was gehörte zum geplanten Release, was wurde lokal verändert und wo widersprechen sich beide Änderungen? Das Archiv vergleicht **Basis, geplantes Release und beobachteten Stand**. Es findet auch strukturelle Konflikte, wenn durch zwei unabhängige Änderungen ein Pfad zugleich Datei und Verzeichnis sein müsste.
+
+```bash
+python3 -m history --db versions.sqlite remember base examples/review/base.json
+python3 -m history --db versions.sqlite remember release examples/review/release.json
+python3 -m history --db versions.sqlite remember live examples/review/live.json
+python3 -m history --db versions.sqlite review base release live
+```
+
+Das Beispiel enthält bewusst einen Konflikt in `service.cfg`. Jedes Inventar erhält eine inhaltsabhängige Kennung. Zusätzliche unveränderliche Labels können auf denselben Inhalt zeigen. [Versionsvergleich, Integritätsprüfung und Rückgabecodes](docs/versioned-review.md)
+
 ## Ausprobieren
 
 Python 3.10+ auf Linux oder macOS. Aus dem Projektordner:
